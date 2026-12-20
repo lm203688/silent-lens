@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Echoes: Silent Lens — a calm photographic puzzle across one loud city. Read the brief, drag the viewfinder, choose the lens, focus and moment, and frame what words can't say. Paid, offline, no ads, no camera access.">
+<title>Echoes: Silent Lens</title>
+<link rel="icon" type="image/png" href="assets/icon.png">
+<style>
+  :root{--cream:#f5efe4;--paper:#fbf7ef;--ink:#232329;--muted:#6f675e;--cobalt:#2e5eaa;--ochre:#d9a441;--brick:#c8553d;--line:#ded2bf}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--cobalt);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  .top{background:var(--cream);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px}
+  .brand{display:flex;align-items:center;gap:12px;color:var(--ink);font-weight:800;letter-spacing:.02em}
+  .brand img{width:44px;height:44px;border-radius:11px;display:block}
+  .nav{display:flex;gap:18px;font-size:14px;font-weight:600;flex-wrap:wrap}
+  .hero{padding:64px 0 44px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center}
+  .kicker{font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--cobalt);text-transform:uppercase;margin:0 0 14px}
+  h1{font-size:clamp(42px,8vw,78px);line-height:.98;margin:0 0 18px;font-weight:800;letter-spacing:-.03em}
+  h1 span{display:block}
+  h1 .accent{color:var(--brick)}
+  .lede{font-size:20px;line-height:1.5;color:#3d3b3c;max-width:31em;margin:0 0 18px}
+  .body-copy{color:#514c46;max-width:35em;margin:0 0 24px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+  .pills li{font-size:13px;font-weight:700;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+  .status{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--line);border-left:5px solid var(--ochre);border-radius:10px;padding:11px 15px}
+  .hero-art{position:relative;padding:14px 0 14px 14px}
+  .hero-art img{width:100%;height:auto;display:block;border-radius:22px;border:2px solid var(--cobalt);box-shadow:0 24px 60px rgba(49,38,26,.18)}
+  .bracket{position:absolute;width:64px;height:64px;pointer-events:none}
+  .bracket.tl{top:0;left:0;border-top:6px solid var(--brick);border-left:6px solid var(--brick)}
+  .bracket.br{right:-12px;bottom:0;border-bottom:6px solid var(--ochre);border-right:6px solid var(--ochre)}
+  section{padding:54px 0}
+  .alt{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  h2{font-size:clamp(28px,4.5vw,42px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px;font-weight:800}
+  .sub{color:var(--muted);max-width:44em;margin:0 0 30px}
+  .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:step}
+  .step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 18px 18px;position:relative}
+  .step:before{counter-increment:step;content:counter(step,decimal-leading-zero);display:inline-block;font-weight:800;font-size:12px;letter-spacing:.14em;color:var(--brick);margin-bottom:10px}
+  .step h3{font-size:18px;line-height:1.25;margin:0 0 8px}
+  .step p{font-size:14px;line-height:1.55;color:#5b554f;margin:0}
+  .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .shot{margin:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .shot img{width:100%;height:auto;display:block}
+  .shot figcaption{padding:13px 15px 15px;font-size:14px;font-weight:700;line-height:1.4}
+  .features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 26px;margin:26px 0 0;padding:0;list-style:none}
+  .features li{position:relative;padding-left:26px;color:#45413d}
+  .features li:before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:2px;background:var(--cobalt)}
+  .features li:nth-child(2n):before{background:var(--brick)}
+  .features strong{color:var(--ink)}
+  .note{background:#fff;border:1px solid var(--line);border-left:6px solid var(--brick);border-radius:12px;padding:18px 20px;margin-top:28px;font-size:14px;color:#514c46}
+  footer{background:var(--ink);color:#ddd6ca;padding:30px 0;font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+  footer a{color:#f3d28f;font-weight:600}
+  @media (max-width:820px){
+    .hero-grid{grid-template-columns:1fr;gap:28px}
+    .hero-art{max-width:420px}
+    .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:520px){
+    .steps,.shots,.features{grid-template-columns:1fr}
+    .hero{padding-top:36px}
+    .nav{gap:12px}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/icon.png" alt="Echoes: Silent Lens icon"><span>ECHOES : SILENT LENS</span></a>
+    <nav class="nav" aria-label="Site">
+      <a href="#how">How it plays</a>
+      <a href="#frames">Frames</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">Echoes / A photographic series</p>
+        <h1><span>Silent</span><span class="accent">Lens</span></h1>
+        <p class="lede"><strong>Frame what words can't say.</strong></p>
+        <p class="body-copy">You are a deaf photographer taking commissions across one loud city. Clients do not slow down for you. They speak with their mouths, their watches, their hands, and the rooms they leave behind.</p>
+        <p class="body-copy">Read the brief. Drag the viewfinder. Choose 35, 50 or 85mm. Pick the subject and the exact gesture. Press the shutter. No timer. No fail screen. No sound required.</p>
+        <ul class="pills">
+          <li>36 photo briefs</li>
+          <li>6 chapters</li>
+          <li>Paid once · $2.99</li>
+          <li>Offline</li>
+          <li>4+</li>
+        </ul>
+        <div class="status">In preparation for iPhone and iPad — not yet on the App Store.</div>
+      </div>
+      <div class="hero-art" aria-label="Echoes: Silent Lens title screen">
+        <span class="bracket tl" aria-hidden="true"></span>
+        <img src="store/iphone-01.png" alt="Echoes: Silent Lens title screen with an eight-blade camera iris and menu: Start the briefs, Daily Prompt, Contact Sheet, Settings.">
+        <span class="bracket br" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+
+  <section id="how" class="alt">
+    <div class="wrap">
+      <p class="kicker">How it plays</p>
+      <h2>Read the room.<br>Move the frame.</h2>
+      <p class="sub">Every commission is a four-part composition puzzle. Nothing is timed; every take earns at least one star, and retakes are free.</p>
+      <div class="steps">
+        <div class="step"><h3>Read the brief</h3><p>An art director's note names the lens, the color-and-shape tag of the subject, and the beat to catch. Optional <em>LIPS</em> lines show what a client said, as a visual quote.</p></div>
+        <div class="step"><h3>Drag the viewfinder</h3><p>Pan the live frame across an original illustrated scene until the matching figure sits inside it.</p></div>
+        <div class="step"><h3>Choose lens and focus</h3><p>35, 50 or 85mm changes the frame's size. Pick the figure wearing the right color and shape badge.</p></div>
+        <div class="step"><h3>Catch the moment</h3><p>Step through three written gesture beats, press CAPTURE, and read the Contact Sheet review. Four checks earn three stars.</p></div>
+      </div>
+      <div class="note"><strong>No camera access.</strong> Every “photograph” is an original in-game illustration. The app never opens your device camera or photo library and never asks for a permission.</div>
+    </div>
+  </section>
+
+  <section id="frames">
+    <div class="wrap">
+      <p class="kicker">A city, frame by frame</p>
+      <h2>From an empty chair<br>to the last light.</h2>
+      <p class="sub">Six chapters follow the commissions from borrowed rooms and skeptical clients to an exhibition where the whole city looks back.</p>
+      <div class="shots">
+        <figure class="shot"><img src="store/iphone-02.png" alt="Brief 1: The Empty Chair, with the viewfinder framing a brick-red triangle on a rooftop"><figcaption>01 · The Open Door<br><span style="font-weight:500;color:#6f675e">Drag the viewfinder. Let the room confess.</span></figcaption></figure>
+        <figure class="shot"><img src="store/iphone-03.png" alt="Brief 8: a café table framed at 85mm on an ochre circle"><figcaption>02 · The Client Who Never Waits<br><span style="font-weight:500;color:#6f675e">35, 50 or 85. Choose what you keep.</span></figcaption></figure>
+        <figure class="shot"><img src="store/iphone-04.png" alt="Brief 19: The Shuttered Street market lane at siesta, 85mm framing a brick-red triangle"><figcaption>03 · The Quiet Hour<br><span style="font-weight:500;color:#6f675e">Wait for the gesture. Press the shutter.</span></figcaption></figure>
+        <figure class="shot"><img src="store/iphone-05.png" alt="Brief 27: a bridge at dusk, viewfinder framing a cobalt square"><figcaption>04 · The Crossing<br><span style="font-weight:500;color:#6f675e">No sound. No timer. Just what you notice.</span></figcaption></figure>
+        <figure class="shot"><img src="store/iphone-06.png" alt="Gallery finale: The city saw you back, 36 of 36 frames"><figcaption>05 · The Last Frame<br><span style="font-weight:500;color:#6f675e">Every brief adds up to one city.</span></figcaption></figure>
+        <figure class="shot"><img src="store/ipad-01.png" alt="iPad view of the title screen"><figcaption>06 · iPhone + iPad<br><span style="font-weight:500;color:#6f675e">The same quiet gallery on both screens.</span></figcaption></figure>
+      </div>
+      <ul class="features">
+        <li><strong>36 hand-authored briefs</strong> across six chapters, each with its own location, client, scene and director's note.</li>
+        <li><strong>Silent by design</strong> — every clue is visual or written; sound is optional and can be turned off.</li>
+        <li><strong>Contact Sheet album</strong> unlocks as you shoot; best stars and master frames are kept for every brief.</li>
+        <li><strong>Daily Prompt</strong> picks one assignment from the date, every day.</li>
+        <li><strong>High Contrast and Reduce Motion</strong> options, large touch targets, and color + shape labels so nothing relies on color alone.</li>
+        <li><strong>No ads, no in-app purchases, no subscriptions, no accounts, no network.</strong></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Lixing · Echoes: Silent Lens</span>
+    <span><a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></span>
+  </div>
+</footer>
+</body>
+</html>
