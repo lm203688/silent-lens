@@ -294,7 +294,7 @@ Known non-blocking warning: on exit Godot reports `ObjectDB instances leaked` / 
 | 12 App Store frames | Complete and visually checked |
 | GDD / README / metadata | Complete (this repo) |
 | Git repository local commit | Complete (local `main`; no remote pushed) |
-| Landing / privacy / support HTML | Written in repo root; not yet published to GitHub Pages |
+| Landing / privacy / support HTML | Published to GitHub Pages at `https://lm203688.github.io/silent-lens/` (index, privacy, support verified HTTP 200) |
 | Xcode 27 / iOS 27 archive | Not started (Linux VM lacks Xcode; export template and build pending) |
 | App Store Connect app record | Not created (must be done via web UI; API POST /v1/apps unsupported by current key) |
 | TestFlight / review submission | Not started; waits for flagship review outcome and ≥4 weeks spacing per batch plan |

@@ -32,7 +32,7 @@ Each photo brief is a four-part composition puzzle, playable entirely without so
 - **Settings and accessibility:** Sound on/off (game is fully playable muted), **High Contrast** (dark gallery theme with brighter frame and text), **Reduce Motion** (stops scan line and title iris drift), large touch targets, dual color+shape tags so answers never rely on color alone, no timers.
 - **Look and audio:** eight original procedural vector scene motifs (rooftop, café, doorway, market, courtyard, balcony, studio/gallery, bridge), each in a chapter palette; six synthesized UI cues (shutter, focus, select, star, advance, complete); open-licensed Lato fonts only (`assets/fonts/OFL.txt` included); original 1024 icon from the Echoes batch style kit.
 - **Screenshots:** 22 captures at each of three sizes — phone (720×1280), high-resolution iPhone (1320×2868), iPad 13" (2064×2752).
-- **Landing pages:** English-only `index.html`, `privacy.html` and `support.html` are written at the repository root, using the real store frames under `store/`. They have **not been pushed to GitHub Pages or verified online**; planned base URL `https://lm203688.github.io/silent-lens/`.
+- **Landing pages:** English-only `index.html`, `privacy.html` and `support.html` are published at `https://lm203688.github.io/silent-lens/` (all three verified HTTP 200), using the real store frames under `store/`.
 - **Store frames:** 6 iPhone (1320×2868) and 6 iPad (2064×2752) PNGs in `store/`, composed from real captures.
 
 ## Run and verify
@@ -90,11 +90,12 @@ GDD.md
 APP_STORE_METADATA.md
 ```
 
-## App Store readiness (facts prepared, not yet submitted)
+## App Store readiness (ASC record created; build upload pending review submission)
 
 | Item | Value |
 | --- | --- |
 | App name | Echoes: Silent Lens |
+| App Apple ID | 6849762738 |
 | Subtitle | Frame what words can't say |
 | Bundle ID | `com.lixing.echoes.silentlens` |
 | SKU | `ECHOESSILENTLENS001` |
@@ -103,24 +104,25 @@ APP_STORE_METADATA.md
 | Price | US$2.99 paid up front; no ads, no IAP, no subscriptions |
 | Network / camera | None. No network calls; never opens the camera; no permission prompts |
 | Language | English only |
-| Age rating target | 4+ (no objectionable content; new questionnaire fields answered false) |
-| Privacy | Data Not Collected |
-| Availability | Exclude mainland China; other territories per account default |
-| Toolchain | Godot 4.8 project; Xcode export milestone builds with Xcode 27 / iOS 27 SDK against current ASC age-rating + screenshot requirements |
+| Age rating | 4+ (no objectionable content; new questionnaire fields answered false) |
+| Privacy | Data Not Collected (published in App Store Connect) |
+| Availability | 174 countries or regions; mainland China excluded |
+| Pages | `https://lm203688.github.io/silent-lens/` (index, privacy, support all HTTP 200) |
+| Toolchain | Godot 4.8 project; Xcode 27 / iOS 27 SDK CI archive workflow in `lm203688/followdeck-ios` (`silentlens-ios-archive.yml`) |
 
-### Remaining release steps
+### Release status
 
 1. **Device QA** — iPhone SE-class, iPhone 17-class, iPad mini and iPad Pro: drag viewfinder at 60 Hz, all 36 briefs, save/resume, album scroll, daily prompt, high contrast, reduce motion, sound, layout under Dynamic Type-class accessibility sizes. VoiceOver labels have not been verified on device.
-2. **iOS export** — produce the Xcode project with Godot 4.8 export template, archive with Xcode 27 / iOS 27 SDK, confirm app icon, launch storyboard, supported orientations, no camera permission strings, offline entitlement-free config.
-3. **Pages** — push the repo and enable GitHub Pages so `index.html`, `privacy.html` and `support.html` return HTTP 200 at the planned `https://lm203688.github.io/silent-lens/` paths, then replace the planned URLs in `APP_STORE_METADATA.md` if the repo slug differs.
-4. **Apple-side setup (Windows release environment)** — create the ASC record via web UI (API `POST /v1/apps` is unavailable with the current key), fill metadata, age-rating questionnaire including newer required fields (`sharedLocation`, `datingAndRelationships`, `socialMediaAgeRestricted`, etc.), App Privacy ("Data Not Collected"), availability excluding mainland China, upload the 6 iPhone + 6 iPad store frames.
-5. **Upload and submit** — upload build 1, attach it to version 1.0, write review notes explaining the no-camera/no-network design, submit for review **only after** the flagship review result is known and at least four weeks after the previous Echoes submission.
+2. **iOS export** — signed archive + IPA validated by the GitHub Actions Xcode 27 workflow; build upload to App Store Connect is dispatched via the same workflow.
+3. **Pages** — published from `lm203688/silent-lens` main branch root; verified HTTP 200 for index, privacy and support.
+4. **Apple-side setup** — ASC record created via web UI; metadata, age rating, price ($2.99), App Privacy (Data Not Collected, published), availability (174 regions, mainland China excluded) and 6 iPhone + 6 iPad screenshots are configured. Review notes are saved.
+5. **Upload and submit** — upload build 1, attach it to version 1.0, then submit for review **only after** the flagship review result is known and the batch review spacing is respected.
 6. **iPhone Duo screenshots (for 2027-04+)** — pipeline currently captures 6.9" iPhone and 13" iPad; add outer 1398×2034 / 2034×1398 and inner 2007×2853 / 2853×2007 before the new device screenshots become mandatory.
 
 ## Known scope notes
 
 - 36 base briefs are complete; optional localisation, extra languages, or post-launch chapters are out of scope for version 1.0.
-- No iOS archive has been produced in this Linux VM yet; no `.ipa`, ASC screenshots, TestFlight build, or App Store link exists for this title.
-- The project uses a local git repository in this VM; no remote has been pushed.
+- No App Store link exists yet; the app is not submitted for review.
+- Source is published at `https://github.com/lm203688/silent-lens`.
 - The previous batch's review status is tracked separately by the scheduled monitor and is not affected by this build.
 - 4.3(b) guard: this game deliberately does not reuse the flagship's paper-card layout, portrait text flow, or mirror/question/pin verbs. Its unique interaction is a draggable camera frame with lens/zoom, color+shape focus chips and a gesture beat selector; its palette and title art are warm gallery cream + cobalt/ochre/brick with an iris, not night-sea navy + gold.

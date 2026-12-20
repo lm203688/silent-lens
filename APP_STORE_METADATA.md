@@ -1,6 +1,6 @@
 # Echoes: Silent Lens — App Store Metadata (English only)
 
-> Draft-ready metadata for release 1.0. Nothing below has been written to App Store Connect; the app record for this title does not exist yet. Per batch plan, create and submit it only after the flagship's review outcome is known.
+> Release 1.0 metadata, now configured in App Store Connect for App Apple ID `6849762738`. The app is not yet submitted for review; batch plan requires the flagship's review outcome and review-cycle spacing first.
 
 ## Identity
 
@@ -59,7 +59,7 @@ Version 1.0 — First release. Includes all 36 photo briefs across six chapters,
 ## App Privacy
 
 - **Data Not Collected.** No analytics, advertising, identifiers, tracking, purchases, contacts, photos, or usage data. No third-party SDKs.
-- Privacy policy URL: planned `https://lm203688.github.io/silent-lens/privacy.html`. Local file `privacy.html` is written but **not yet published or HTTP 200 verified**.
+- Privacy policy URL: `https://lm203688.github.io/silent-lens/privacy.html` (published; verified HTTP 200).
 
 ## Age Rating Questionnaire
 
@@ -73,9 +73,9 @@ Echoes: Silent Lens is a paid, offline, English-only photo-framing puzzle game. 
 
 ## Support and Marketing URLs
 
-- Support URL: planned `https://lm203688.github.io/silent-lens/support.html`. Local `support.html` is written but **not yet published**.
-- Marketing URL: planned `https://lm203688.github.io/silent-lens/`. Local landing page `index.html` is written but **not yet published**.
-- Privacy Policy URL: planned `https://lm203688.github.io/silent-lens/privacy.html` (local `privacy.html`). Verify all three return HTTP 200 before submission.
+- Support URL: `https://lm203688.github.io/silent-lens/support.html` (published; verified HTTP 200).
+- Marketing URL: `https://lm203688.github.io/silent-lens/` (published; verified HTTP 200).
+- Privacy Policy URL: `https://lm203688.github.io/silent-lens/privacy.html` (published; verified HTTP 200).
 
 ## Screenshots (6 iPhone + 6 iPad)
 
@@ -102,15 +102,15 @@ None. Paid app only.
 
 Manual release after approval is not needed; use automatic release on App Store approval unless the batch coordination requires holding the release. No phased release required.
 
-## Pre-submission checklist (not yet done)
+## Pre-submission checklist
 
-- [ ] Create App Store Connect record via web UI (API key cannot `POST /v1/apps`)
-- [ ] Set bundle ID / SKU / primary language / category / price $2.99
-- [ ] Fill name, subtitle, promo text, keywords, description, What's New
-- [ ] Complete age-rating questionnaire including newer required boolean fields
-- [ ] App Privacy: Data Not Collected
-- [ ] Availability: exclude mainland China; confirm other territories
-- [ ] Push repo and enable GitHub Pages; verify `index.html`, `support.html`, `privacy.html` return HTTP 200 and update URLs if repo slug differs
+- [x] Create App Store Connect record via web UI (App Apple ID `6849762738`)
+- [x] Set bundle ID / SKU / primary language / category / price $2.99
+- [x] Fill name, subtitle, promo text, keywords, description
+- [x] Complete age-rating questionnaire including newer required boolean fields
+- [x] App Privacy: Data Not Collected (published)
+- [x] Availability: 174 countries or regions; mainland China excluded
+- [x] Push repo to `lm203688/silent-lens`, enable GitHub Pages; index/support/privacy verified HTTP 200
 - [ ] Archive with Xcode 27 / iOS 27 SDK; upload build 1; attach to version 1.0
-- [ ] Add review notes above and contact details
+- [x] Add review notes above and contact details
 - [ ] Submit only after flagship review outcome is known and batch spacing is respected
