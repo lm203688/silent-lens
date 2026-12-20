@@ -90,7 +90,7 @@ GDD.md
 APP_STORE_METADATA.md
 ```
 
-## App Store readiness (ASC record created; build upload pending review submission)
+## App Store readiness (ready to submit; held by batch plan)
 
 | Item | Value |
 | --- | --- |
@@ -99,7 +99,7 @@ APP_STORE_METADATA.md
 | Subtitle | Frame what words can't say |
 | Bundle ID | `com.lixing.echoes.silentlens` |
 | SKU | `ECHOESSILENTLENS001` |
-| Version | 1.0 (build 1); icon / deck / title copy ready |
+| Version | 1.0 (build 1, VALID and attached); icon / deck / title copy ready |
 | Minimum OS | iOS 16, portrait, iPhone + iPad |
 | Price | US$2.99 paid up front; no ads, no IAP, no subscriptions |
 | Network / camera | None. No network calls; never opens the camera; no permission prompts |
@@ -113,10 +113,10 @@ APP_STORE_METADATA.md
 ### Release status
 
 1. **Device QA** — iPhone SE-class, iPhone 17-class, iPad mini and iPad Pro: drag viewfinder at 60 Hz, all 36 briefs, save/resume, album scroll, daily prompt, high contrast, reduce motion, sound, layout under Dynamic Type-class accessibility sizes. VoiceOver labels have not been verified on device.
-2. **iOS export** — signed archive + IPA validated by the GitHub Actions Xcode 27 workflow; build upload to App Store Connect is dispatched via the same workflow.
+2. **iOS export and upload** — signed archive + IPA built and uploaded by GitHub Actions (Xcode 27 / iOS 27 SDK); build 1 processed as VALID and attached to version 1.0 (`0c9415d6-aaa5-4f18-b178-9aef6eb2f69c`).
 3. **Pages** — published from `lm203688/silent-lens` main branch root; verified HTTP 200 for index, privacy and support.
-4. **Apple-side setup** — ASC record created via web UI; metadata, age rating, price ($2.99), App Privacy (Data Not Collected, published), availability (174 regions, mainland China excluded) and 6 iPhone + 6 iPad screenshots are configured. Review notes are saved.
-5. **Upload and submit** — upload build 1, attach it to version 1.0, then submit for review **only after** the flagship review result is known and the batch review spacing is respected.
+4. **Apple-side setup** — ASC record created via web UI; metadata, age rating, price ($2.99), App Privacy (Data Not Collected, published), availability (174 regions, mainland China excluded), 6 iPhone + 6 iPad screenshots and review notes are configured.
+5. **Submit for review** — the ASC version page shows "添加以供审核" enabled; submission is intentionally held per the batch plan until the flagship Echoes title has a review outcome and the review-cycle spacing is respected.
 6. **iPhone Duo screenshots (for 2027-04+)** — pipeline currently captures 6.9" iPhone and 13" iPad; add outer 1398×2034 / 2034×1398 and inner 2007×2853 / 2853×2007 before the new device screenshots become mandatory.
 
 ## Known scope notes

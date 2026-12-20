@@ -1,6 +1,6 @@
 # Echoes: Silent Lens — App Store Metadata (English only)
 
-> Release 1.0 metadata, now configured in App Store Connect for App Apple ID `6849762738`. The app is not yet submitted for review; batch plan requires the flagship's review outcome and review-cycle spacing first.
+> Release 1.0 metadata and build 1 are configured in App Store Connect for App Apple ID `6849762738`. The version is ready to submit; submission is held for now per the batch plan (the flagship's review outcome must be known and review-cycle spacing respected).
 
 ## Identity
 
@@ -111,6 +111,6 @@ Manual release after approval is not needed; use automatic release on App Store 
 - [x] App Privacy: Data Not Collected (published)
 - [x] Availability: 174 countries or regions; mainland China excluded
 - [x] Push repo to `lm203688/silent-lens`, enable GitHub Pages; index/support/privacy verified HTTP 200
-- [ ] Archive with Xcode 27 / iOS 27 SDK; upload build 1; attach to version 1.0
+- [x] Archive with Xcode 27 / iOS 27 SDK; upload build 1; attach to version 1.0 (build ID `0c9415d6-aaa5-4f18-b178-9aef6eb2f69c`, VALID)
 - [x] Add review notes above and contact details
 - [ ] Submit only after flagship review outcome is known and batch spacing is respected
